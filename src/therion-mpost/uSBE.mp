@@ -1071,7 +1071,7 @@ def l_lowceiling_handsknees_SBE(expr P) =
 	lowceiling_ticks_SBE(P, 3);
 enddef;
 
-def l_lowceiling_flatout_SBE(expr P) =
+def l_lowceiling_bellycrawl_SBE(expr P) =
 	lowceiling_ticks_SBE(P, 4);
 enddef;
 

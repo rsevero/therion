@@ -320,7 +320,7 @@ int thsymbolset_get_id(const char * symclass, const char * symbol)
           sgroup(SYMX_LINE_LOWCEILING)
           switch (subtype) {
             c2(TT_LINE_SUBTYPE_HANDSKNEES,SYML_LOWCEILING_HANDSKNEES)
-            c2(TT_LINE_SUBTYPE_FLATOUT,SYML_LOWCEILING_FLATOUT)
+            c2(TT_LINE_SUBTYPE_BELLYCRAWL,SYML_LOWCEILING_BELLYCRAWL)
           }
           break;
         case TT_LINE_TYPE_WATER_FLOW:
@@ -951,7 +951,7 @@ int thsymbolset_get_group(int group_id, int cid) {
     bgroup(SYMX_LINE_LOWCEILING)
     group(0,SYML_LOWCEILING)
     group(1,SYML_LOWCEILING_HANDSKNEES)
-    group(2,SYML_LOWCEILING_FLATOUT)
+    group(2,SYML_LOWCEILING_BELLYCRAWL)
     egroup
 
     bgroup(SYMX_LINE_WATERFLOW)
@@ -1621,7 +1621,7 @@ void thsymbolset::export_pdf(class thlayout * layout, FILE * mpf, unsigned & sfi
   legend_eqline(SYML_JOINT,thT("line joint",layout->lang));
   legend_eqline(SYML_LOWCEILING,thT("line low-ceiling",layout->lang));
   legend_eqline(SYML_LOWCEILING_HANDSKNEES,thT("line low-ceiling:hands-knees",layout->lang));
-  legend_eqline(SYML_LOWCEILING_FLATOUT,thT("line low-ceiling:flat-out",layout->lang));
+  legend_eqline(SYML_LOWCEILING_BELLYCRAWL,thT("line low-ceiling:belly-crawl",layout->lang));
   legend_eqline(SYML_PITCHIMNEY,thT("line pit-chimney",layout->lang));
   legend_eqline(SYML_RIMSTONEDAM,thT("line rimstone-dam",layout->lang));
   legend_eqline(SYML_RIMSTONEPOOL,thT("line rimstone-pool",layout->lang));

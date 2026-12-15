@@ -7,8 +7,8 @@ therion:
    sparser or denser ticks; `symbol-assign', `symbol-hide' and similar
    layout options for `line slope' apply to all slopes, `line slope:<subtype>'
    to one subtype only
- * new `hands-knees' and `flat-out' subtypes of the `low-ceiling' line, for
-   passages crawled on hands and knees or flat out, drawn with three or four
+ * new `hands-knees' and `belly-crawl' subtypes of the `low-ceiling' line, for
+   passages crawled on hands and knees or on the belly, drawn with three or four
    ticks; `symbol-assign', `symbol-hide' and similar layout options for
    `line low-ceiling' apply to all of them, `line low-ceiling:<subtype>' to
    one subtype only

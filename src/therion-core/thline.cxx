@@ -392,7 +392,7 @@ void thline::parse_subtype(const char * ss)
         throw thexception("subtype specification not allowed here");
       switch (this->csubtype) {
         case TT_LINE_SUBTYPE_HANDSKNEES:
-        case TT_LINE_SUBTYPE_FLATOUT:
+        case TT_LINE_SUBTYPE_BELLYCRAWL:
           tsok = true;
       }
       break;
@@ -950,8 +950,8 @@ bool thline::export_mp(class thexpmapmpxs * out)
         case TT_LINE_SUBTYPE_HANDSKNEES:
           macroid = SYML_LOWCEILING_HANDSKNEES;
           break;
-        case TT_LINE_SUBTYPE_FLATOUT:
-          macroid = SYML_LOWCEILING_FLATOUT;
+        case TT_LINE_SUBTYPE_BELLYCRAWL:
+          macroid = SYML_LOWCEILING_BELLYCRAWL;
           break;
         default:
           macroid = SYML_LOWCEILING;

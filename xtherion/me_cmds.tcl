@@ -3330,7 +3330,7 @@ proc xth_me_show_context_menu {id x y} {
         low-ceiling {
           $xth(me,ctxmenu).subtype add radiobutton -label [mc "auto"] -variable xth(me,ctrl,ctx,subtype) -value "auto" -command {xth_me_set_option_value subtype}
           $xth(me,ctxmenu).subtype add radiobutton -label [mc "hands-knees"] -variable xth(me,ctrl,ctx,subtype) -value "hands-knees" -command {xth_me_set_option_value subtype}
-          $xth(me,ctxmenu).subtype add radiobutton -label [mc "flat-out"] -variable xth(me,ctrl,ctx,subtype) -value "flat-out" -command {xth_me_set_option_value subtype}
+          $xth(me,ctxmenu).subtype add radiobutton -label [mc "belly-crawl"] -variable xth(me,ctrl,ctx,subtype) -value "belly-crawl" -command {xth_me_set_option_value subtype}
         }
       }
       set xth(me,ctrl,ctxopt,subtype) [lindex $optsubtype 1] 

@@ -5099,7 +5099,7 @@ pt: abrupto
 therion: hands-knees
 pt: engatinhar
 
-therion: flat-out
+therion: belly-crawl
 pt: rastejo
 
 therion: conjectural

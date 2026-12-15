@@ -3745,8 +3745,8 @@ therion: line low-ceiling:hands-knees
 en: low ceiling (hands-and-knees crawl)
 pt: teto baixo (engatinhar)
 
-therion: line low-ceiling:flat-out
-en: low ceiling (flat-out crawl)
+therion: line low-ceiling:belly-crawl
+en: low ceiling (belly crawl)
 pt: teto baixo (rastejo)
 
 therion: line pit-chimney

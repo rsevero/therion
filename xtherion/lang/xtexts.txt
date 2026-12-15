@@ -5096,6 +5096,12 @@ pt: íngreme
 therion: sheer
 pt: abrupto
 
+therion: hands-knees
+pt: engatinhar
+
+therion: flat-out
+pt: rastejo
+
 therion: conjectural
 de: mutmaßlich
 es: supuesto

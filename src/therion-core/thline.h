@@ -284,6 +284,8 @@ enum {
   TT_LINE_SUBTYPE_SHALLOW,
   TT_LINE_SUBTYPE_STEEP,
   TT_LINE_SUBTYPE_SHEER,
+  TT_LINE_SUBTYPE_FLATOUT,
+  TT_LINE_SUBTYPE_HANDSKNEES,
 };
 
 /**
@@ -297,7 +299,9 @@ static const thstok thtt_line_subtypes[] = {
   {"clay",TT_LINE_SUBTYPE_CLAY},
   {"conjectural",TT_LINE_SUBTYPE_CONJECTURAL},
   {"debris",TT_LINE_SUBTYPE_DEBRIS},
+  {"flat-out",TT_LINE_SUBTYPE_FLATOUT},
   {"flowstone",TT_LINE_SUBTYPE_FLOWSTONE},
+  {"hands-knees",TT_LINE_SUBTYPE_HANDSKNEES},
   {"ice",TT_LINE_SUBTYPE_ICE},
   {"intermittent",TT_LINE_SUBTYPE_INTERMITTENT},
   {"invisible", TT_LINE_SUBTYPE_INVISIBLE},

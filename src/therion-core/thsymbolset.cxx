@@ -316,6 +316,13 @@ int thsymbolset_get_id(const char * symclass, const char * symbol)
             c2(TT_LINE_SUBTYPE_SHEER,SYML_SLOPE_SHEER)
           }
           break;
+        case TT_LINE_TYPE_LOWCEILING:
+          sgroup(SYMX_LINE_LOWCEILING)
+          switch (subtype) {
+            c2(TT_LINE_SUBTYPE_HANDSKNEES,SYML_LOWCEILING_HANDSKNEES)
+            c2(TT_LINE_SUBTYPE_FLATOUT,SYML_LOWCEILING_FLATOUT)
+          }
+          break;
         case TT_LINE_TYPE_WATER_FLOW:
           sgroup(SYMX_LINE_WATERFLOW)
           switch (subtype) {
@@ -351,7 +358,6 @@ int thsymbolset_get_id(const char * symclass, const char * symbol)
         cl3(TT_LINE_TYPE_DRIPLINE,SYML_DRIPLINE);
         cl3(TT_LINE_TYPE_FAULT,SYML_FAULT);
         cl3(TT_LINE_TYPE_JOINT,SYML_JOINT);
-        cl3(TT_LINE_TYPE_LOWCEILING,SYML_LOWCEILING);
         cl3(TT_LINE_TYPE_PITCHIMNEY,SYML_PITCHIMNEY);
         cl3(TT_LINE_TYPE_RIMSTONEDAM,SYML_RIMSTONEDAM);
         cl3(TT_LINE_TYPE_RIMSTONEPOOL,SYML_RIMSTONEPOOL);
@@ -940,6 +946,12 @@ int thsymbolset_get_group(int group_id, int cid) {
     group(1,SYML_SLOPE_SHALLOW)
     group(2,SYML_SLOPE_STEEP)
     group(3,SYML_SLOPE_SHEER)
+    egroup
+
+    bgroup(SYMX_LINE_LOWCEILING)
+    group(0,SYML_LOWCEILING)
+    group(1,SYML_LOWCEILING_HANDSKNEES)
+    group(2,SYML_LOWCEILING_FLATOUT)
     egroup
 
     bgroup(SYMX_LINE_WATERFLOW)
@@ -1608,6 +1620,8 @@ void thsymbolset::export_pdf(class thlayout * layout, FILE * mpf, unsigned & sfi
   legend_eqline(SYML_FAULT,thT("line fault",layout->lang));
   legend_eqline(SYML_JOINT,thT("line joint",layout->lang));
   legend_eqline(SYML_LOWCEILING,thT("line low-ceiling",layout->lang));
+  legend_eqline(SYML_LOWCEILING_HANDSKNEES,thT("line low-ceiling:hands-knees",layout->lang));
+  legend_eqline(SYML_LOWCEILING_FLATOUT,thT("line low-ceiling:flat-out",layout->lang));
   legend_eqline(SYML_PITCHIMNEY,thT("line pit-chimney",layout->lang));
   legend_eqline(SYML_RIMSTONEDAM,thT("line rimstone-dam",layout->lang));
   legend_eqline(SYML_RIMSTONEPOOL,thT("line rimstone-pool",layout->lang));

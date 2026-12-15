@@ -83,6 +83,7 @@ $SYMHASH{x_cavecenterline} = "noassign hidden";
 
 $SYMHASH{x_line_wall} = "hidden";
 $SYMHASH{x_line_border} = "hidden";
+$SYMHASH{x_line_lowceiling} = "hidden";
 $SYMHASH{x_line_waterflow} = "hidden";
 $SYMHASH{x_line_survey} = "hidden";
 $SYMHASH{x_point_waterflow} = "hidden";

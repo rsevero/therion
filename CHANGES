@@ -3,6 +3,11 @@ Therion 6.4.2 (in progress):
 therion:
  * new `shotattr' command setting user defined attributes on survey shots,
    exported to the SHOT_ATTRIBUTE database table and to the shots3D shapefile
+ * new `hands-knees' and `flat-out' subtypes of the `low-ceiling' line, for
+   passages crawled on hands and knees or flat out, drawn with three or four
+   ticks; `symbol-assign', `symbol-hide' and similar layout options for
+   `line low-ceiling' apply to all of them, `line low-ceiling:<subtype>' to
+   one subtype only
 
 --------------------------------------------------------------------------------
 

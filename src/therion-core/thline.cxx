@@ -375,6 +375,16 @@ void thline::parse_subtype(const char * ss)
           tsok = true;
       }
       break;
+    case TT_LINE_TYPE_LOWCEILING:
+      // the subtype applies to the whole line
+      if (this->last_point != NULL)
+        throw thexception("subtype specification not allowed here");
+      switch (this->csubtype) {
+        case TT_LINE_SUBTYPE_HANDSKNEES:
+        case TT_LINE_SUBTYPE_FLATOUT:
+          tsok = true;
+      }
+      break;
   }
   if (!tsok)
     throw thexception("invalid line type - subtype combination");
@@ -911,7 +921,18 @@ bool thline::export_mp(class thexpmapmpxs * out)
     thline_type_export_mp(TT_LINE_TYPE_DRIPLINE, SYML_DRIPLINE)
     thline_type_export_mp(TT_LINE_TYPE_FAULT, SYML_FAULT)
     thline_type_export_mp(TT_LINE_TYPE_JOINT, SYML_JOINT)
-    thline_type_export_mp(TT_LINE_TYPE_LOWCEILING, SYML_LOWCEILING)
+    case TT_LINE_TYPE_LOWCEILING:
+      switch (this->csubtype) {
+        case TT_LINE_SUBTYPE_HANDSKNEES:
+          macroid = SYML_LOWCEILING_HANDSKNEES;
+          break;
+        case TT_LINE_SUBTYPE_FLATOUT:
+          macroid = SYML_LOWCEILING_FLATOUT;
+          break;
+        default:
+          macroid = SYML_LOWCEILING;
+      }
+      break;
     thline_type_export_mp(TT_LINE_TYPE_PITCHIMNEY, SYML_PITCHIMNEY)
     thline_type_export_mp(TT_LINE_TYPE_RIMSTONEDAM, SYML_RIMSTONEDAM)
     thline_type_export_mp(TT_LINE_TYPE_RIMSTONEPOOL, SYML_RIMSTONEPOOL)

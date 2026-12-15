@@ -144,6 +144,7 @@ void th2ddataobject::set(thcmd_option_desc cod, char ** args, int argenc, unsign
          && (this->context != SYMX_LINE_BORDER)
          && (this->context != SYMX_LINE_SURVEY)
          && (this->context != SYMX_LINE_WALL)
+         && (this->context != SYMX_LINE_LOWCEILING)
          && (this->context != SYMX_LINE_WATERFLOW))
         throw thexception(std::format("object context not allowed -- {} {}", args[0], args[1]));
       break;

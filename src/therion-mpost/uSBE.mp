@@ -1038,6 +1038,44 @@ def l_lowceiling_SBE(expr P) =
 enddef;
 
 
+% Low ceiling with n ticks per dash, for the low-ceiling subtypes
+% (plain low-ceiling has 2). The ticks are centred on the dash and 1/7 of
+% the element apart, as in l_lowceiling_SBE.
+def lowceiling_ticks_SBE(expr P, n) =
+	begingroup
+		path SBE_T;
+
+		T := identity;
+
+		cursor := 0;
+		totalLength := arclength P;
+		elementSize := adjust_step(totalLength, 0.5u); % symbol length nudged to be multiple of path length
+		SBE_T := (0,0) -- (0,-0.1u);
+		pickup PenD;
+		forever:
+			t1 := arctime (cursor + elementSize * 1/7) of P;
+			t4 := arctime (cursor + elementSize * 6/7) of P;
+			thdraw (subpath (t1,t4) of P);
+			for k = 0 upto n - 1:
+				t2 := arctime (cursor + elementSize * (7 + 2k - (n - 1)) / 14) of P;
+				thdraw SBE_T rotated (180+angle(thdir(P,t2))) shifted (point t2 of P);
+			endfor;
+
+			cursor := cursor + elementSize;
+			exitif cursor > totalLength - (elementSize / 2);
+		endfor;
+	endgroup;
+enddef;
+
+def l_lowceiling_handsknees_SBE(expr P) =
+	lowceiling_ticks_SBE(P, 3);
+enddef;
+
+def l_lowceiling_flatout_SBE(expr P) =
+	lowceiling_ticks_SBE(P, 4);
+enddef;
+
+
 def l_pitchimney_SBE(expr P) =
 	begingroup
 		path SBE_Tsmall, SBE_Tlarge;

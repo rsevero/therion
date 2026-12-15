@@ -5087,6 +5087,15 @@ ru: периодический
 sk: občasný
 sl: občasno
 
+therion: shallow
+pt: suave
+
+therion: steep
+pt: íngreme
+
+therion: sheer
+pt: abrupto
+
 therion: conjectural
 de: mutmaßlich
 es: supuesto

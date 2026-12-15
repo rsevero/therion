@@ -1189,6 +1189,12 @@ respectively.
 
          {\it water-flow:} |permanent| (default), |conjectural|, |intermittent|;
 
+         \NEW{6.4.2}{\it slope:} |shallow|, |steep|, |sheer|\[These subtypes keep
+         all |slope| options (|l-size|, |orientation|, |border|) and are only drawn
+         with sparser (|shallow|) or denser (|steep|, |sheer|) ticks. A slope
+         without a subtype is drawn as before. The subtype applies to the whole
+         line: it can't be changed at a line point.];
+
 	 {\it survey:} |cave| (default), |surface| (default if centreline has
 	    surface flag).
 

@@ -3282,7 +3282,7 @@ proc xth_me_show_context_menu {id x y} {
     
     # subtype if applicable
     $xth(me,ctxmenu).subtype delete 0 end
-    if {[lsearch -exact {wall border water-flow survey} $xth(me,cmds,$id,type)] > -1} {
+    if {[lsearch -exact {wall border water-flow survey slope} $xth(me,cmds,$id,type)] > -1} {
       set optsubtype [xth_me_get_option_value "subtype" $opts]
       set xth(me,ctrl,ctx,subtype) [lindex $optsubtype 0]
       if {[string length $xth(me,ctrl,ctx,subtype)] == 0} {
@@ -3320,6 +3320,12 @@ proc xth_me_show_context_menu {id x y} {
         survey {
           $xth(me,ctxmenu).subtype add radiobutton -label [mc "cave"] -variable xth(me,ctrl,ctx,subtype) -value "cave" -command {xth_me_set_option_value subtype}
           $xth(me,ctxmenu).subtype add radiobutton -label [mc "surface"] -variable xth(me,ctrl,ctx,subtype) -value "surface" -command {xth_me_set_option_value subtype}
+        }
+        slope {
+          $xth(me,ctxmenu).subtype add radiobutton -label [mc "auto"] -variable xth(me,ctrl,ctx,subtype) -value "auto" -command {xth_me_set_option_value subtype}
+          $xth(me,ctxmenu).subtype add radiobutton -label [mc "shallow"] -variable xth(me,ctrl,ctx,subtype) -value "shallow" -command {xth_me_set_option_value subtype}
+          $xth(me,ctxmenu).subtype add radiobutton -label [mc "steep"] -variable xth(me,ctrl,ctx,subtype) -value "steep" -command {xth_me_set_option_value subtype}
+          $xth(me,ctxmenu).subtype add radiobutton -label [mc "sheer"] -variable xth(me,ctrl,ctx,subtype) -value "sheer" -command {xth_me_set_option_value subtype}
         }
       }
       set xth(me,ctrl,ctxopt,subtype) [lindex $optsubtype 1] 

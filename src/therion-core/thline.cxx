@@ -375,6 +375,17 @@ void thline::parse_subtype(const char * ss)
           tsok = true;
       }
       break;
+    case TT_LINE_TYPE_SLOPE:
+      // slope is drawn by one macro: its subtype applies to the whole line
+      if (this->last_point != NULL)
+        throw thexception("subtype specification not allowed here");
+      switch (this->csubtype) {
+        case TT_LINE_SUBTYPE_SHALLOW:
+        case TT_LINE_SUBTYPE_STEEP:
+        case TT_LINE_SUBTYPE_SHEER:
+          tsok = true;
+      }
+      break;
   }
   if (!tsok)
     throw thexception("invalid line type - subtype combination");
@@ -683,7 +694,7 @@ bool thline::export_mp(class thexpmapmpxs * out)
   if (this->first_point == this->last_point)
 	return(false);
   bool postprocess = true, todraw, fsize, frot, anypt;  //, first
-  int from, to, cs, macroid = -1, omacroid = -1;
+  int from, to, cs, macroid = -1, omacroid = -1, slope_macroid = -1;
   double s1, r1;
   thdb2dlp * lp;
 
@@ -810,7 +821,20 @@ bool thline::export_mp(class thexpmapmpxs * out)
       postprocess = false;
       break;
     case TT_LINE_TYPE_SLOPE:
-      macroid = SYML_SLOPE;
+      switch (this->csubtype) {
+        case TT_LINE_SUBTYPE_SHALLOW:
+          slope_macroid = SYML_SLOPE_SHALLOW;
+          break;
+        case TT_LINE_SUBTYPE_STEEP:
+          slope_macroid = SYML_SLOPE_STEEP;
+          break;
+        case TT_LINE_SUBTYPE_SHEER:
+          slope_macroid = SYML_SLOPE_SHEER;
+          break;
+        default:
+          slope_macroid = SYML_SLOPE;
+      }
+      macroid = slope_macroid;
       if (this->context >= 0)
         macroid = this->context;
       if (!out->symset->is_assigned(macroid)) {
@@ -838,8 +862,8 @@ bool thline::export_mp(class thexpmapmpxs * out)
       }
       if (out->file == NULL)
         return(true);
-      out->symset->export_mp_symbol_options(out->file, SYML_SLOPE);
-      fprintf(out->file,"%s(",out->symset->get_mp_macro(SYML_SLOPE));
+      out->symset->export_mp_symbol_options(out->file, slope_macroid);
+      fprintf(out->file,"%s(",out->symset->get_mp_macro(slope_macroid));
       this->export_path_mp(out);
       fprintf(out->file,",%d",
           ((this->tags & TT_LINE_TAG_BORDER) > 0 ? 1 : 0));

@@ -308,6 +308,14 @@ int thsymbolset_get_id(const char * symclass, const char * symbol)
             c2(TT_LINE_SUBTYPE_SURFACE,SYML_SURVEY_SURFACE)
           }
           break;
+        case TT_LINE_TYPE_SLOPE:
+          sgroup(SYMX_LINE_SLOPE)
+          switch (subtype) {
+            c2(TT_LINE_SUBTYPE_SHALLOW,SYML_SLOPE_SHALLOW)
+            c2(TT_LINE_SUBTYPE_STEEP,SYML_SLOPE_STEEP)
+            c2(TT_LINE_SUBTYPE_SHEER,SYML_SLOPE_SHEER)
+          }
+          break;
         case TT_LINE_TYPE_WATER_FLOW:
           sgroup(SYMX_LINE_WATERFLOW)
           switch (subtype) {
@@ -333,7 +341,6 @@ int thsymbolset_get_id(const char * symclass, const char * symbol)
         cl3(TT_LINE_TYPE_ROCK_BORDER,SYML_ROCKBORDER);
         cl3(TT_LINE_TYPE_ROCK_EDGE,SYML_ROCKEDGE);
         cl3(TT_LINE_TYPE_SECTION,SYML_SECTION);
-        cl3(TT_LINE_TYPE_SLOPE,SYML_SLOPE);
         cl3(TT_LINE_TYPE_HANDRAIL,SYML_HANDRAIL);
         cl3(TT_LINE_TYPE_STEPS,SYML_STEPS);
         cl3(TT_LINE_TYPE_ROPE,SYML_ROPE);
@@ -928,6 +935,13 @@ int thsymbolset_get_group(int group_id, int cid) {
     group(13,SYML_WALL_FLOWSTONE)
     egroup
 
+    bgroup(SYMX_LINE_SLOPE)
+    group(0,SYML_SLOPE)
+    group(1,SYML_SLOPE_SHALLOW)
+    group(2,SYML_SLOPE_STEEP)
+    group(3,SYML_SLOPE_SHEER)
+    egroup
+
     bgroup(SYMX_LINE_WATERFLOW)
     group(0,SYML_WATERFLOW_CONJECTURAL)
     group(1,SYML_WATERFLOW_INTERMITTENT)
@@ -1321,6 +1335,21 @@ void thsymbolset::export_pdf(class thlayout * layout, FILE * mpf, unsigned & sfi
   insfig(SYML_SLOPE,thT("line slope",layout->lang));
   this->export_mp_symbol_options(mpf, SYML_SLOPE);
   fprintf(mpf,"%s((((.1,.35) .. (.5,.25) .. (.9,.35)) inscale),1,(0,-1,1u),(2,-1,1u));\n",thsymbolset_mp[SYML_SLOPE]);
+  endfig;
+
+  insfig(SYML_SLOPE_SHALLOW,thT("line slope:shallow",layout->lang));
+  this->export_mp_symbol_options(mpf, SYML_SLOPE_SHALLOW);
+  fprintf(mpf,"%s((((.1,.35) .. (.5,.25) .. (.9,.35)) inscale),1,(0,-1,1u),(2,-1,1u));\n",thsymbolset_mp[SYML_SLOPE_SHALLOW]);
+  endfig;
+
+  insfig(SYML_SLOPE_STEEP,thT("line slope:steep",layout->lang));
+  this->export_mp_symbol_options(mpf, SYML_SLOPE_STEEP);
+  fprintf(mpf,"%s((((.1,.35) .. (.5,.25) .. (.9,.35)) inscale),1,(0,-1,1u),(2,-1,1u));\n",thsymbolset_mp[SYML_SLOPE_STEEP]);
+  endfig;
+
+  insfig(SYML_SLOPE_SHEER,thT("line slope:sheer",layout->lang));
+  this->export_mp_symbol_options(mpf, SYML_SLOPE_SHEER);
+  fprintf(mpf,"%s((((.1,.35) .. (.5,.25) .. (.9,.35)) inscale),1,(0,-1,1u),(2,-1,1u));\n",thsymbolset_mp[SYML_SLOPE_SHEER]);
   endfig;
 
   // kamene

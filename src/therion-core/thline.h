@@ -281,6 +281,9 @@ enum {
   TT_LINE_SUBTYPE_PIT,
   TT_LINE_SUBTYPE_MOONMILK,
   TT_LINE_SUBTYPE_FLOWSTONE,
+  TT_LINE_SUBTYPE_SHALLOW,
+  TT_LINE_SUBTYPE_STEEP,
+  TT_LINE_SUBTYPE_SHEER,
 };
 
 /**
@@ -305,6 +308,9 @@ static const thstok thtt_line_subtypes[] = {
   {"pit",TT_LINE_SUBTYPE_PIT},
   {"presumed",TT_LINE_SUBTYPE_PRESUMED},
   {"sand",TT_LINE_SUBTYPE_SAND},
+  {"shallow",TT_LINE_SUBTYPE_SHALLOW},
+  {"sheer",TT_LINE_SUBTYPE_SHEER},
+  {"steep",TT_LINE_SUBTYPE_STEEP},
   {"surface",TT_LINE_SUBTYPE_SURFACE},
   {"temporary",TT_LINE_SUBTYPE_TEMPORARY},
   {"underlying",TT_LINE_SUBTYPE_UNDERLYING},

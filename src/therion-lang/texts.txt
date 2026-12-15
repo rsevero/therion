@@ -1414,6 +1414,18 @@ sl: naklon
 sq: breg
 zh_CN: 斜坡
 
+therion: line slope:shallow
+en: shallow slope
+pt: declive suave
+
+therion: line slope:steep
+en: steep slope
+pt: declive íngreme
+
+therion: line slope:sheer
+en: sheer slope
+pt: declive abrupto
+
 therion: line rock-border
 bg: очертание на камък
 ca: contorn de bloc

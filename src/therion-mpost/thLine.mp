@@ -446,7 +446,10 @@ enddef;
 
 boolean alw_perpendicular;
 
-def l_slope_SKBB (expr P,S)(text Q) =
+% Slope drawing shared by l_slope_SKBB and its subtypes.
+% stp: distance between long ticks (a short tick between each two);
+% alllong: if true, all ticks are long.
+def l_slope_SKBB_draw (expr P,S,stp,alllong)(text Q) =
 %show Q;
   T:=identity;
   numeric dirs[];
@@ -545,7 +548,7 @@ def l_slope_SKBB (expr P,S)(text Q) =
   fi;
   dlzka:=dlzka-2offset;
   cas := offset;
-  mojkrok:=adjust_step(dlzka,1.4u) / 2;
+  mojkrok:=adjust_step(dlzka,stp) / 2;
   pickup PenD;
   par := false;
   forever:
@@ -571,7 +574,7 @@ def l_slope_SKBB (expr P,S)(text Q) =
     a := a + angle(thdir(P,t));
 
     thdraw (point t of P) --
-      ((point t of P) + if par: 0.333 * fi l * unitvector(dir(a)));
+      ((point t of P) + if par and not alllong: 0.333 * fi l * unitvector(dir(a)));
     cas := cas + mojkrok;
     par := not par;
     exitif cas > dlzka + offset + 0.1mm;  % for rounding errors
@@ -579,6 +582,22 @@ def l_slope_SKBB (expr P,S)(text Q) =
   if S = 1: pickup PenC; draw P fi;
 %pickup pencircle scaled 3pt;
 %for i=0 upto li: draw point i of P; endfor;
+enddef;
+
+def l_slope_SKBB (expr P,S)(text Q) =
+  l_slope_SKBB_draw(P,S,1.4u,false)(Q);
+enddef;
+
+def l_slope_shallow_SKBB (expr P,S)(text Q) =
+  l_slope_SKBB_draw(P,S,2.4u,false)(Q);
+enddef;
+
+def l_slope_steep_SKBB (expr P,S)(text Q) =
+  l_slope_SKBB_draw(P,S,0.9u,false)(Q);
+enddef;
+
+def l_slope_sheer_SKBB (expr P,S)(text Q) =
+  l_slope_SKBB_draw(P,S,0.6u,true)(Q);
 enddef;
 
 
